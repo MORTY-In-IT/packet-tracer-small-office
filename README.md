@@ -84,7 +84,7 @@ All internal VLANs share R1's single public address to reach the internet.
 interface g0/1
  ip nat outside
 interface g0/0.10
- ip nat inside
+ ip nat inside           (same on g0/0.20, g0/0.30 and g0/0.99)
 ip route 0.0.0.0 0.0.0.0 203.0.113.2
 access-list 1 permit 192.168.0.0 0.0.255.255
 ip nat inside source list 1 interface g0/1 overload
@@ -208,6 +208,7 @@ A rogue PC ("HACKER") replaced PC-Staff1 on SW1 Fa0/1. Its pings fail, the link 
 - Port security can be bypassed by MAC spoofing, so it's one layer, not a complete fix.
 - The VTY ACL allows the whole Management subnet. It could be tightened to specific admin hosts (`permit host 192.168.99.10`).
 - In production I'd use long, unique passwords for the login and enable secrets.
+- I used 1024-bit RSA keys for SSH, which is fine for a lab. In production I'd use at least 2048-bit keys.
 
 ---
 
